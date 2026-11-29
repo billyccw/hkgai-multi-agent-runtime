@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "projectName": "未命名创意项目",
+  "nodes": [
+    {
+      "id": "brief",
+      "type": "creative",
+      "position": {
+        "x": 60,
+        "y": 120
+      },
+      "data": {
+        "nodeType": "text",
+        "title": "创意简报",
+        "status": "idle",
+        "textContent": "安静的摄影棚，同一主体，三个机位。保持场景与主体一致。"
+      },
+      "measured": {
+        "width": 280,
+        "height": 184
+      }
+    },
+    {
+      "id": "reference",
+      "type": "creative",
+      "position": {
+        "x": 420,
+        "y": 120
+      },
+      "data": {
+        "nodeType": "reference",
+        "title": "场景参考",
+        "status": "idle",
+        "textContent": "白模构图参考，保留空间关系与主体位置。",
+        "imageUrl": "/samples/reference.png"
+      },
+      "measured": {
+        "width": 280,
+        "height": 348
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "brief-reference",
+      "source": "brief",
+      "target": "reference"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+﻿Node v24.20.0
+npm 11.19.0
+Date 2026-11-29 15:49
+
+
+> mindverse-runtime-challenge@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.ts
+
+✔ snapshot roundtrip preserves the graph and isolates mutations (2.2283ms)
+✔ invalid edges, duplicate IDs and invalid positions are rejected (0.515ms)
+✔ import rejects unsupported versions, self-links and duplicate edge IDs (0.2505ms)
+✔ bundled sample image survives JSON roundtrip but remote images are rejected (0.4227ms)
+✔ 檢索結果帶來源與文件版本 (3.1094ms)
+✔ 已刪除的文件不會被檢索到 (0.739ms)
+✔ 同一 sourceId 只返回最新版本 (1.5057ms)
+✔ 專案範圍外的文件不會被檢索到 (1.8667ms)
+✔ 同分時按 sourceId 排序，且結果可重現 (12.3777ms)
+✔ 最新版被刪除時，整份文件撤回（不回退舊版） (0.2152ms)
+✔ 分詞：CJK 取 bigram，拉丁按非字母切 (0.1824ms)
+✔ Store 的寫入、列出、軟刪除可往返 (0.2416ms)
+✔ retriever 會把檢索結果寫進 run.evidence (14.4136ms)
+✔ composer 的 draft 會引用 run 層證據 (3.9072ms)
+✔ 中斷續跑不會產生重複證據 (1.9271ms)
+✔ 沒有來源文件時仍能完成（RAG 是可選的） (1.072ms)
+✔ verifyDraftSet 會抓出證據不一致 (0.2621ms)
+✔ 新 key 的第一版：revision 為 1、supersedes 為 null (2.0629ms)
+✔ 同 key 再寫：revision 遞增且指向上一版（可修訂） (0.3436ms)
+✔ 活躍視圖：每 key 取最新版；最新版被刪除則整份消失 (21.751ms)
+✔ Store 的寫入、列出、軟刪除可往返 (0.7218ms)
+✔ 長期記憶與 RAG 證據是兩條獨立資料路徑 (1.7922ms)
+✔ run 完成後寫入記憶（需注入 store） (10.3998ms)
+✔ 有記憶：追加到 5 個只規劃 2 個 composer（slot 4、5） (1.1793ms)
+✔ 沒有記憶：追加指令直接失敗並說明原因 (0.5845ms)
+✔ 追加目標不大於現有數量時失敗 (1.4934ms)
+✔ 跨 run：拆分 3 個 → 追加到 5 個 → 記憶累計為 5 (5.877ms)
+✔ single-agent mock is deterministic and does not mutate its input (6.6769ms)
+✔ invalid requests stop before any tool call (0.4617ms)
+✔ tool failure is explicit and produces no successful result (0.2961ms)
+✔ 每個 composer 各提一筆待審批，run 停在 awaiting_approval (10.9411ms)
+✔ 全部核准後 run 完成，所有任務 done，且明確標示未修改畫布 (3.3825ms)
+✔ 拒絕一筆只取消該任務，run 最終阻塞 (3.3147ms)
+✔ 重複決定同一筆 action 不會產生第二筆紀錄 (1.0474ms)
+✔ 需求版本不符的審批直接作廢，且不留紀錄 (1.2568ms)
+✔ 第三個角色存在，且依賴所有 composer (5.1831ms)
+✔ critic 在 composer 全部完成前不會啟動 (5.7944ms)
+✔ 完整跑完後 critic 產出 verdict artifact (3.9157ms)
+✔ verifyDraftSet 攔下不一致、缺失與空內容 (0.3392ms)
+✔ replan 後 critic 被保留，依賴改指新計畫 (2.5031ms)
+✔ 工具失敗一次後重試成功，任務最終完成 (12.1387ms)
+✔ 重試耗盡後任務失敗，整個 run 阻塞 (2.9678ms)
+✔ 工具逾時會重試，耗盡後以「结果不确定」失敗 (79.4718ms)
+✔ 工具呼叫預算用盡後不再呼叫工具，run 阻塞 (1.3301ms)
+✔ 工具用量寫進 RunRecord，可跨刷新保留 (0.8566ms)
+✔ 中斷後從 storage 續跑，不產生重複產物 (8.4538ms)
+✔ 放棄恢復：未完成任務全部取消，且不再被判定為中斷 (1.6421ms)
+✔ 已完成的 run 不會被誤判為中斷 (2.5784ms)
+✔ 改成四個機位：舊任務轉 stale，新任務掛新版本並補上 workflow (7.1623ms)
+✔ replan 後仍可正常審批並完成（版本對齊 regression） (4.6106ms)
+✔ 要求少於已產出的數量時失敗，且不改動任何狀態 (0.9243ms)
+✔ 無法辨識的需求維持 paused 並回報可接受的句型 (0.6473ms)
+✔ retriever 先跑；composer 在依賴完成前不啟動 (7.2014ms)
+✔ 所有 composer 在同一輪同時啟動（併發） (1.7435ms)
+✔ retriever 的產物帶來源，內容交接給 composer (2.0919ms)
+✔ 缺少「创意简报」節點時阻塞，並說明原因 (1.1555ms)
+✔ 缺少相連的参考節點時阻塞，並說明原因 (1.717ms)
+✔ 終態的 run 再呼叫 stepRun 不會改變狀態（幂等） (0.4681ms)
+ℹ tests 58
+ℹ suites 0
+ℹ pass 58
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 517.4811
